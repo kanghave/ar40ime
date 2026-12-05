@@ -1,16 +1,21 @@
-# 行列輸入法 40 鍵 / 行列 40 鍵輸入法（AR40IME）
+# 行列輸入法四十鍵 / 行列四十鍵輸入法（AR40IME）
 
-Windows 7 / 8 / 10 / 11、32 位元與 64 位元的行列 40 鍵輸入法。原程式由**李傅魁**於 2014 年製作、發表後停止維護（原下載頁 <https://www.array.com.tw/BOX/BOX5.htm>，官方檔案現已 404）。
+Windows 7 / 8 / 10、32 位元與 64 位元的行列 40 鍵輸入法。原程式由**李傅魁**於 2014 年製作、發表後停止維護（原下載頁 <https://www.array.com.tw/BOX/BOX5.htm>，官方檔案現已 404）。
 
-## 要打中文的人，下載這個就好
+## 兩個檔案
 
-**`ar40ime.zip`** — 已經修好，解壓後執行安裝，語言列就會出現「行列[40鍵] 李傅魁於2014端午」。
+| 檔案 | 是什麼 | 給誰 |
+|---|---|---|
+| `ar40ime.zip` | **修補後程式** | 要打中文的人，下載這個 |
+| `ar40ime-original.zip` | **李傅魁原程式** | 想研究、對照的人，存檔用，不要安裝 |
+
+要打中文的人，下載 `ar40ime.zip` 就好：解壓後執行安裝，語言列就會出現「行列40鍵」。
 
 下載：<https://github.com/kanghave/ar40ime/raw/main/ar40ime.zip>
 
 不要點上方檔案列表裡的 `ar40ime.zip`，那會開一個寫著「Binary file not shown」的預覽頁，不是下載。
 
-另一個 `Ar40IME-original.zip` 是李傅魁的原版，**給想研究、想對照的人**，沒有修下面那兩個問題。
+`ar40ime-original.zip` 是李傅魁的原版，沒有修下面那兩個問題。
 
 ## 安裝（三步）
 
@@ -49,7 +54,7 @@ docs\              修碼說明、補丁記錄
 
 ## 修掉的兩個問題
 
-1. **按 `8` 會讓應用程式結束。** 在 64 位元程式如 Word、32 位元程式如 Expression Web 4 等裡，第一鍵輸入 `8` 的字根，程式直接關閉。
+1. **按 `8` 會讓應用程式結束。** 在 Word、Expression Web 等程式裡打含 `8` 的字根，程式直接關閉。
 2. **加入新詞後要重開機才生效。** 官方做法是複製新表覆蓋 `System32`、`SysWOW64` 的 `array40.txt`，但表被每個用過輸入法的程式映射著，覆蓋必失敗，只能重開機後在還沒用過輸入法時先跑 load。
 
 修改版讓輸入法以可寫入、可刪除的分享模式開表（`FILE_SHARE_READ|WRITE|DELETE`），並改用「舊檔改名、新檔複製到位」換表。細節見包裡 `docs\修碼說明.md`。
@@ -69,9 +74,9 @@ docs\              修碼說明、補丁記錄
 
 修改版與原版逐位元組比較，各只差 4 個位元組：32 位元在 RVA `0x1B56F`（`8B 45 14 50` → `6A 07 90 90`，`dwShareMode` 1 改 7）；64 位元在 RVA `0x1692C`（`44 8D 40 01` → `6A 07 41 58`，share 3 改 7）。完整位址與前後位元組見 `docs\補丁記錄.txt`。
 
-## 原版存檔（Ar40IME-original.zip）
+## 原版存檔（ar40ime-original.zip）
 
-<https://github.com/kanghave/ar40ime/raw/main/Ar40IME-original.zip>
+<https://github.com/kanghave/ar40ime/raw/main/ar40ime-original.zip>
 
 裡面是李傅魁的原版 DLL、原 `install.bat`／`load.bat`／`unload.bat`、作者原文 `Ar40readme.txt`、原字碼表，另附一份 `原版說明.txt`。原版沒有修上面兩個問題，只當資料留存；作者的 bat 保持原樣（Big5／UTF-16LE 編碼），`load.bat` 只把寫死的 `C:\Ar40IME` 改成相對路徑。
 

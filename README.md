@@ -28,7 +28,7 @@ Windows 7 / 8 / 10 / 11、32 位元與 64 位元的行列 40 鍵輸入法。原�
 用系統管理員_install.bat        安裝（管理員）
 用系統管理員_uninstall.bat      移除、還原舊 DLL（管理員）
 用系統管理員_reload_table.bat   換字碼表（管理員，不必重開機）
-swap_table.ps1                  reload_table.bat 的實作
+swap_table.ps1                  換表的動作，用系統管理員_reload_table.bat 會叫它來跑
 array40.txt                     字碼表
 x86\ar40ime.dll                 32 位元（只改 4 個位元組）
 x64\ar40ime.dll                 64 位元（只改 4 個位元組）
